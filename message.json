@@ -46,5 +46,47 @@
         "number": "9876543211",
         "receiverNumber": "9898989898",
         "message": "Sweet dream"
+    },
+    {
+        "name": "karthick",
+        "number": "9876543211",
+        "receiverNumber": "9898989898",
+        "message": "Good Morning!"
+    },
+    {
+        "name": "Rajesh",
+        "number": "9876598765",
+        "receiverNumber": "9192939495",
+        "message": "hello Mani"
+    },
+    {
+        "name": "mani",
+        "number": "9192939495",
+        "receiverNumber": "9876598765",
+        "message": "Hello !,Good Morning"
+    },
+    {
+        "name": "mani",
+        "number": "9192939495",
+        "receiverNumber": "9876543211",
+        "message": "Hello karthick!"
+    },
+    {
+        "name": "mani",
+        "number": "9192939495",
+        "receiverNumber": "9876543211",
+        "message": "clear"
+    },
+    {
+        "name": "mani",
+        "number": "9192939495",
+        "receiverNumber": "9876543211",
+        "message": "clear"
+    },
+    {
+        "name": "karthick",
+        "number": "9876543211",
+        "receiverNumber": "9192939495",
+        "message": "Good Morning"
     }
 ]

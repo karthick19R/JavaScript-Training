@@ -1,11 +1,22 @@
 [
-    {"name" : "karthick",
-    "password" :"123456",
-    "number" : "9876543211"}
-    ,
     {
-        "name" : "ram",
-        "password" : "123456",
-        "number" : "9898989898"
+        "name": "karthick",
+        "password": "123456",
+        "number": "9876543211"
+    },
+    {
+        "name": "ram",
+        "password": "123456",
+        "number": "9898989898"
+    },
+    {
+        "name": "Rajesh",
+        "number": "9876598765",
+        "password": "123456"
+    },
+    {
+        "name": "mani",
+        "number": "9192939495",
+        "password": "123456"
     }
 ]
