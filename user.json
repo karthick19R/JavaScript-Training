@@ -18,5 +18,10 @@
         "name": "mani",
         "number": "9192939495",
         "password": "123456"
+    },
+    {
+        "name": "bose",
+        "number": "9191919191",
+        "password": "123456"
     }
 ]
