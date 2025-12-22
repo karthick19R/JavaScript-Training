@@ -28,18 +28,17 @@ class jsonMessage {
       throw " error in message loading";
     }
   }
-  static async  addmessage(chat, chosen, curUser) {
-  try {
-    let obj = new jsonMessage(chat, curUser.name, curUser.number, chosen);
-    const w = await fs.readFile("message.json", "utf-8");
-    const arr = JSON.parse(w);
-    arr.push(obj);
-    await fs.writeFile("message.json", JSON.stringify(arr,0));
-  } catch (err) {
-    print("Error in addmessage ", err);
+  static async addmessage(chat, chosen, curUser) {
+    try {
+      let obj = new jsonMessage(chat, curUser.name, curUser.number, chosen);
+      const w = await fs.readFile("message.json", "utf-8");
+      const arr = JSON.parse(w);
+      arr.push(obj);
+      await fs.writeFile("message.json", JSON.stringify(arr, 0));
+    } catch (err) {
+      print("Error in addmessage ", err);
+    }
   }
-}
-
 }
 class Users {
   constructor(name, number, password) {
@@ -55,29 +54,28 @@ class Users {
     }
   }
   static async adduser() {
-    try{
-    const name = await rl.question("Enter your name :");
-    const phone = await rl.question("Enter your number :");
-    const password = await rl.question("Enter password :");
-    if(!(/^\d{10}$/.test(phone))) throw "Invalid Phone Number"
-    let obj = new Users(name, phone, password);
-    let data = await fs.readFile("user.json", "utf-8");
-    let P_Data = JSON.parse(data);
-    let isuser = P_Data.find((u) => u.number === phone);
-    // print("Inside Add user")
-    //print(isuser)
-    if (isuser === undefined) {
-      P_Data.push(obj);
-      await fs.writeFile("user.json", JSON.stringify(P_Data, 0));
-      print("User aded successfully");
-    } else {
-      print("User Already exists");
+    try {
+      const name = await rl.question("Enter your name :");
+      const phone = await rl.question("Enter your number :");
+      const password = await rl.question("Enter password :");
+      if (!/^\d{10}$/.test(phone)) throw "Invalid Phone Number";
+      let obj = new Users(name, phone, password);
+      let data = await fs.readFile("user.json", "utf-8");
+      let P_Data = JSON.parse(data);
+      let isuser = P_Data.find((u) => u.number === phone);
+      // print("Inside Add user")
+      //print(isuser)
+      if (isuser === undefined) {
+        P_Data.push(obj);
+        await fs.writeFile("user.json", JSON.stringify(P_Data, 0));
+        print("User aded successfully");
+      } else {
+        print("User Already exists");
+      }
+    } catch (err) {
+      console.log(err);
     }
   }
-  catch(err){
-    console.log(err)
-  }
-}
 }
 
 // async function loadUsers(){
@@ -110,7 +108,7 @@ async function login(users) {
     users = await Users.loadUsers();
     //print(users.find((u) => u.number === phone && u.password === password ))
     let cur = users.find((u) => u.number == phone && u.password == password);
-    if (cur === undefined) {
+    if (cur) {
       print("login failed");
       throw "error in login";
     }
@@ -131,12 +129,14 @@ async function getContact(usr, message) {
       (obj) => obj.number === usr.number || obj.receiverNumber === usr.number
     );
     let contNum = new Set(
-      con.map((obj) => {
-        if (obj.number === usr.number) {
-          return obj.receiverNumber;
-        }
-        return obj.number;
-      })
+      con.map((obj) =>
+        obj.number === usr.number ? obj.receiverNumber : obj.number
+      )
+      //   if (obj.number === usr.number) {
+      //     return obj.receiverNumber;
+      //   }
+      //   return obj.number;
+      // })
     );
     //let res = new set(contNum);
     print(contNum);
@@ -151,9 +151,9 @@ async function showcontact(con) {
   try {
     console.clear();
     let contact = [...con];
-        let users = await Users.loadUsers();
+    let users = await Users.loadUsers();
     contact.forEach((value, index) => {
-      let cname = users.find((u)=> u.number === value)
+      let cname = users.find((u) => u.number === value);
       print(`${index + 1} . Message ${cname.name}`);
     });
     let chat = await rl.question(
@@ -274,12 +274,12 @@ Users.loadUsers()
                   chat.trim().toLowerCase() === "exit"
                 ) {
                   inner_flag = false;
-                  homepage()
+                  homepage();
                   return;
                 }
-                return jsonMessage.addmessage(chat, chosen, curuser).then(() =>
-                  inner_page()
-                );
+                return jsonMessage
+                  .addmessage(chat, chosen, curuser)
+                  .then(() => inner_page());
               })
               .catch((err) => {
                 console.log("Error in chat:", err);
